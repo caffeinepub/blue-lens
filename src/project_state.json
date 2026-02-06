@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build “Blue Lens,” a modern, visually rich public-facing Water Quality Transparency Platform that uses real-time government datasets and AI (including voice Q&A) to present water quality, violations, compliance, and resident-friendly insights via a cinematic landing page, interactive map, and dashboards for a hackathon-ready demo.",
+  "architectural_notes": [
+    "Modern SaaS-style, clean and accessible UI with subtle animations and citizen-friendly language",
+    "Prototype should be demo/hackathon-ready and emphasize real-time government data + AI explainability",
+    "Backend can be generated/deployed via Caffeine (Motoko on Internet Computer) based on chat-described data models and APIs."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-cohesive-modern-visual-theme-for-blue-lens-and-apply-it-consistently-across-all-pages-sections-eco-friendly-palette-blue-green-white-cinematic-feel-modern-saas-dashboard-layout-subtle-motion-e-g-parallax-scroll-reveals-and-accessible-typography-contrast",
+      "title": "Create a cohesive, modern visual theme for “Blue Lens” and apply it consistently across all pages/sections: eco-friendly palette (blue/green/white), cinematic feel, modern SaaS dashboard layout, subtle motion (e.g., parallax/scroll reveals) and accessible typography/contrast.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-landing-hero-section-for-blue-lens-with-cinematic-nature-visuals-and-motion-headline-blue-lens-is-public-health-subtext-emphasizing-trusted-transparent-real-time-water-quality-data-water-themed-accent-effects-e-g-soft-ripple-splash-overlays-and-a-clear-primary-cta-that-navigates-into-the-product-e-g-explore-water-quality",
+      "title": "Implement a Landing/Hero section for Blue Lens with cinematic nature visuals and motion: headline “Blue Lens is Public Health”, subtext emphasizing trusted/transparent/real-time water quality data, water-themed accent effects (e.g., soft ripple/splash overlays), and a clear primary CTA that navigates into the product (e.g., “Explore Water Quality”).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-core-message-sections-below-the-hero-that-communicate-transparency-in-action-and-using-voice-ai-and-live-government-data-explaining-in-simple-terms-that-the-platform-combines-ai-style-assistance-and-official-datasets-to-make-water-safety-easy-to-understand",
+      "title": "Add core message sections below the hero that communicate: “Transparency in Action” and “Using Voice AI and Live Government Data”, explaining (in simple terms) that the platform combines AI-style assistance and official datasets to make water safety easy to understand.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-interactive-water-quality-map-view-prototype-with-regions-markers-and-filters-including-togglable-layers-water-quality-violations-compliance-status-water-systems-selecting-clicking-a-marker-location-must-open-a-detail-panel-showing-source-quality-score-compliance-status-and-population-affected",
+      "title": "Build an Interactive Water Quality Map view (prototype) with regions, markers, and filters, including togglable layers: Water Quality, Violations, Compliance status, Water systems. Selecting/clicking a marker/location must open a detail panel showing Source, Quality score, Compliance status, and Population affected.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-violation-compliance-tracking-dashboard-with-metric-cards-for-active-violations-pending-investigations-resolved-cases-average-resolution-time-include-example-incident-types-boil-water-notices-e-coli-contamination-lead-contamination-and-a-table-list-view-that-can-be-filtered-by-status-type-and-region",
+      "title": "Implement the Violation & Compliance Tracking Dashboard with metric cards for: Active violations, Pending investigations, Resolved cases, Average resolution time. Include example incident types (Boil water notices, E. coli contamination, Lead contamination) and a table/list view that can be filtered by status, type, and region.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-resident-focused-section-and-ux-copy-that-clearly-communicates-data-that-helps-residents-quickly-check-the-status-of-their-local-water-supply-with-simple-non-technical-explanations-and-clear-navigation-to-check-a-specific-area-location",
+      "title": "Add a resident-focused section and UX copy that clearly communicates: “Data that helps residents quickly check the status of their local water supply” with simple, non-technical explanations and clear navigation to check a specific area/location.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-ai-voice-assistant-experience-as-a-prototype-q-a-interface-a-chat-like-panel-with-a-just-ask-a-question-and-get-instant-answers-from-the-ai-feature-line-suggested-prompts-e-g-is-my-tap-water-safe-today-any-violations-in-my-area-what-does-this-contamination-mean-and-optional-browser-based-voice-input-if-available-responses-should-be-generated-deterministically-from-the-platform-s-demo-data-and-a-small-set-of-explanation-templates-no-external-llm-dependency",
+      "title": "Implement an AI Voice Assistant experience as a prototype Q&A interface: a chat-like panel with a “Just ask a question and get instant answers from the AI” feature line, suggested prompts (e.g., “Is my tap water safe today?”, “Any violations in my area?”, “What does this contamination mean?”), and optional browser-based voice input if available. Responses should be generated deterministically from the platform’s demo data and a small set of explanation templates (no external LLM dependency).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-analytics-dashboard-with-water-quality-percentages-compliance-trends-over-time-and-regional-performance-charts-add-a-downloadable-report-feature-csv-export-for-the-currently-filtered-view",
+      "title": "Build an Analytics Dashboard with: water quality percentages, compliance trends over time, and regional performance charts; add a downloadable report feature (CSV export) for the currently filtered view.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-call-to-action-section-emphasizing-trust-transparency-and-public-safety-positioning-blue-lens-as-a-bridge-between-government-and-citizens-include-a-cta-that-routes-users-to-the-main-interactive-experience-map-dashboard-and-a-secondary-cta-to-view-the-assistant",
+      "title": "Add a Call to Action section emphasizing trust, transparency, and public safety, positioning Blue Lens as a bridge between government and citizens; include a CTA that routes users to the main interactive experience (map/dashboard) and a secondary CTA to view the assistant.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-frontend-data-fetching-using-react-query-for-all-backend-reads-map-locations-location-details-violations-analytics-ensure-loading-empty-error-states-are-citizen-friendly-and-do-not-expose-raw-errors",
+      "title": "Wire frontend data fetching using React Query for all backend reads (map locations, location details, violations, analytics). Ensure loading/empty/error states are citizen-friendly and do not expose raw errors.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-use-required-static-visual-assets-for-the-cinematic-landing-and-water-themed-ui-accents-stored-under-frontend-public-assets-generated-and-reference-them-in-the-landing-cta-sections",
+      "title": "Create and use required static visual assets for the cinematic landing and water-themed UI accents, stored under frontend/public/assets/generated, and reference them in the landing/CTA sections.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-and-adjust-the-frontend-so-the-map-page-violations-dashboard-analytics-dashboard-and-assistant-experience-render-meaningful-content-from-the-backend-seeded-dataset-regions-scores-and-violations-rather-than-appearing-empty-due-to-missing-backend-data",
+      "title": "Verify and adjust the frontend so the Map page, Violations dashboard, Analytics dashboard, and Assistant experience render meaningful content from the backend-seeded dataset (regions, scores, and violations) rather than appearing empty due to missing backend data.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create cinematic landing/hero section with nature visuals, headline/subtext, eco-friendly palette, and smooth animations/splash effects",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add core message sections highlighting transparency, use of Voice AI, and live government data with resident-friendly explanations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Build interactive water quality map with regions/markers/filters and layers (Water Quality, Violations, Compliance, Water systems) plus clickable location details",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create violation & compliance tracking dashboard with status cards, metrics (e.g., avg resolution time), and example incident types (boil notices, E. coli, lead)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add resident-focused use case content and UX for quick local water status checks with simple, non-technical language",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement AI voice assistant/Q&A interface for water safety questions (e.g., tap safety today, local violations, meaning of contamination)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Build analytics dashboard with water quality percentages, compliance trends, regional performance charts, and downloadable reports",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create call-to-action section positioning product as government + citizen bridge emphasizing trust, transparency, and public safety",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Create a backend data model and API (Motoko, single-actor) to power the prototype with seeded demo data for: regions/locations (water systems), water quality measurements/scores, violations, compliance status, and population affected. Provide query methods to list locations, fetch location details, filter by layer (water quality/violations/compliance/water systems), and compute basic aggregates for dashboards/analytics.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement/seeding of backend demo datasets and wire them into the project so map/dashboard/assistant use real API-backed data (via Caffeine/Motoko backend)",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Seed the backend with a complete, non-empty demo dataset so the app has real data immediately after deployment (no manual `addRegion` / `addViolation` calls). The seeded dataset must include: (1) multiple Regions with realistic coordinates and populations, (2) at least one WaterQualityScore per Region with a valid 0–100 score and `lastMeasured` timestamp, and (3) multiple Violations distributed across Regions and across all statuses (#Active, #PendingInvestigation, #Resolved) and types (#BoilWaterNotice, #EColiContamination, #LeadContamination).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Complete the backend data API so it can fully power the existing frontend queries and UI: add a backend method to create WaterQualityScore entries (for seeding and future use), and ensure seeded data uses it rather than leaving `waterQualityScores` empty.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Blue Lens",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

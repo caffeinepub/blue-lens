@@ -1,0 +1,86 @@
+{
+  "kind": "build_request",
+  "title": "Seed and expose demo data across Blue Lens backend and UI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "text": "Seed the backend with a complete, non-empty demo dataset so the app has real data immediately after deployment (no manual `addRegion` / `addViolation` calls). The seeded dataset must include: (1) multiple Regions with realistic coordinates and populations, (2) at least one WaterQualityScore per Region with a valid 0–100 score and `lastMeasured` timestamp, and (3) multiple Violations distributed across Regions and across all statuses (#Active, #PendingInvestigation, #Resolved) and types (#BoilWaterNotice, #EColiContamination, #LeadContamination).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "implement the datas in the project"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling `getRegions()` returns a non-empty list of Regions without any prior writes.",
+        "Calling `getWaterQualityScores()` returns a non-empty list and includes at least one score for each seeded Region.",
+        "Calling `getActiveViolations()`, `getPendingInvestigations()`, and `getResolvedViolations()` each returns a non-empty list (at least 1 item each).",
+        "Seeded violations reference valid `regionId` values that exist in the seeded Regions."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Complete the backend data API so it can fully power the existing frontend queries and UI: add a backend method to create WaterQualityScore entries (for seeding and future use), and ensure seeded data uses it rather than leaving `waterQualityScores` empty.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "implement the datas in the project"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a method to add/create water quality scores (e.g., for a given `regionId`, `score`, and `lastMeasured`), and it does not leave the canister in a state where `getWaterQualityScores()` is empty after seeding.",
+        "If a score is created for a non-existent `regionId`, the backend rejects the write (trap or returns an error), preventing orphaned scores."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Verify and adjust the frontend so the Map page, Violations dashboard, Analytics dashboard, and Assistant experience render meaningful content from the backend-seeded dataset (regions, scores, and violations) rather than appearing empty due to missing backend data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "implement the datas in the project"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Map page shows multiple region markers/entries and allows selecting a region to open the detail sheet with populated region/score/violation info.",
+        "Violations dashboard KPI cards and table render non-empty values/rows using backend data.",
+        "Analytics dashboard shows non-empty quality percentages and regional performance derived from backend regions/scores/violations (trend chart may remain simulated as currently implemented).",
+        "Assistant suggested prompts produce deterministic answers that reference the seeded regions/violations rather than empty/unknown data."
+      ]
+    }
+  ],
+  "constraints": [
+    "Keep all Motoko logic in the single backend actor in `backend/main.mo` (single-actor architecture).",
+    "Do not edit files under `frontend/src/components/ui` or the immutable hook/bootstrap files listed in SYSTEM_CONTEXT.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Integrating live external government datasets (this task is only to implement/seed demo data into the project).",
+    "Adding third-party databases or external storage services.",
+    "Replacing the simulated compliance trend chart with true historical time-series storage (can remain simulated for now)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Render meaningful seeded backend data across Blue Lens UI experiences",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Adjust Map, Violations, Analytics, and Assistant UI flows to reliably render and reference backend-seeded regions, water quality scores, and violations (no empty-looking experiences).",
+      "acceptanceCriteria": [
+        "Map page shows multiple region markers/entries and allows selecting a region to open the detail sheet with populated region/score/violation info.",
+        "Violations dashboard KPI cards and table render non-empty values/rows using backend data.",
+        "Analytics dashboard shows non-empty quality percentages and regional performance derived from backend regions/scores/violations (trend chart may remain simulated as currently implemented).",
+        "Assistant suggested prompts produce deterministic answers that reference the seeded regions/violations rather than empty/unknown data."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MapPage.tsx",
+          "operation": "modify",
+          "description": "Harden Map page data wiring against partially-loaded datasets (regions/scores/violations) so the map and detail sheet consistently show meaningful seeded content when available, and provide a clear empty-state only when the backend returns no seeded regions."
+        },
+        {
+          "path": "frontend/src/components/map/LocationDetailSheet.tsx",
+          "operation": "modify",
+          "description": "Ensure the region detail sheet presents clear, meaningful fallbacks when a selected region has missing score/violations (e.g., show a short message when no score exists yet) while continuing to render seeded values when present."
+        },
+        {
+          "path": "frontend/src/pages/ViolationsDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Fetch regions alongside violations and wire them through the dashboard so KPI cards and the table can render seeded data with region context; also add an explicit empty-state when the combined dataset is empty to avoid a 'blank' dashboard impression."
+        },
+        {
+          "path": "frontend/src/components/violations/ViolationsTable.tsx",
+          "operation": "modify",
+          "description": "Replace placeholder region labeling (e.g., \"Region {id}\") with actual seeded region names by accepting a regions lookup/map and rendering the matching name for each violation's regionId."
+        },
+        {
+          "path": "frontend/src/pages/AnalyticsDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add explicit empty-state handling when regions/scores/violations are empty, and ensure derived analytics sections (quality percentages and regional performance) are only computed/displayed when seeded backend data is present."
+        },
+        {
+          "path": "frontend/src/pages/AssistantPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the Assistant experience in consistent loading/error/empty handling and ensure the chat experience is driven by (and visibly tied to) seeded regions/scores/violations rather than operating as if data is unknown."
+        },
+        {
+          "path": "frontend/src/assistant/deterministicResponder.ts",
+          "operation": "modify",
+          "description": "Update deterministic responses to incorporate actual seeded region names and seeded violations/scores (e.g., mention affected region names and example violation types/statuses) and add a deterministic 'no data loaded' response when regions/scores/violations arrays are empty."
+        },
+        {
+          "path": "frontend/src/components/assistant/SuggestedPrompts.tsx",
+          "operation": "modify",
+          "description": "Adjust suggested prompts so at least one prompt deterministically includes a seeded region name when regions are available (falling back to the current generic prompt set otherwise), improving the likelihood of region-referencing assistant answers."
+        },
+        {
+          "path": "frontend/src/components/assistant/ChatPanel.tsx",
+          "operation": "modify",
+          "description": "Ensure the chat send flow always produces a deterministic answer referencing seeded data when present (and a deterministic data-unavailable message when not), and prevent confusing interactions while the assistant's backing queries are still loading."
+        }
+      ]
+    }
+  ]
+}

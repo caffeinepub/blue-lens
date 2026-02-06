@@ -1,0 +1,82 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T20:10:48.710Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-13",
+        "summary": "Seed the backend with a complete, non-empty demo dataset so the app has real data immediately after deployment (no manual `addRegion` / `addViolation` calls). The seeded dataset must include: (1) multiple Regions with realistic coordinates and populations, (2) at least one WaterQualityScore per Region with a valid 0–100 score and `lastMeasured` timestamp, and (3) multiple Violations distributed across Regions and across all statuses (#Active, #PendingInvestigation, #Resolved) and types (#BoilWaterNotice, #EColiContamination, #LeadContamination).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Complete the backend data API so it can fully power the existing frontend queries and UI: add a backend method to create WaterQualityScore entries (for seeding and future use), and ensure seeded data uses it rather than leaving `waterQualityScores` empty.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Verify and adjust the frontend so the Map page, Violations dashboard, Analytics dashboard, and Assistant experience render meaningful content from the backend-seeded dataset (regions, scores, and violations) rather than appearing empty due to missing backend data.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/MapPage.tsx",
+          "frontend/src/components/map/LocationDetailSheet.tsx",
+          "frontend/src/pages/ViolationsDashboardPage.tsx",
+          "frontend/src/components/violations/ViolationsTable.tsx",
+          "frontend/src/pages/AnalyticsDashboardPage.tsx",
+          "frontend/src/pages/AssistantPage.tsx",
+          "frontend/src/assistant/deterministicResponder.ts",
+          "frontend/src/components/assistant/SuggestedPrompts.tsx",
+          "frontend/src/components/assistant/ChatPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/MapPage.tsx",
+          "frontend/src/components/map/LocationDetailSheet.tsx",
+          "frontend/src/pages/ViolationsDashboardPage.tsx",
+          "frontend/src/components/violations/ViolationsTable.tsx",
+          "frontend/src/pages/AnalyticsDashboardPage.tsx",
+          "frontend/src/pages/AssistantPage.tsx",
+          "frontend/src/assistant/deterministicResponder.ts",
+          "frontend/src/components/assistant/SuggestedPrompts.tsx",
+          "frontend/src/components/assistant/ChatPanel.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/assistant/deterministicResponder.ts",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/assistant/ChatPanel.tsx",
+    "frontend/src/components/assistant/SuggestedPrompts.tsx",
+    "frontend/src/components/map/LocationDetailSheet.tsx",
+    "frontend/src/components/violations/ViolationsTable.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/pages/AnalyticsDashboardPage.tsx",
+    "frontend/src/pages/AssistantPage.tsx",
+    "frontend/src/pages/MapPage.tsx",
+    "frontend/src/pages/ViolationsDashboardPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

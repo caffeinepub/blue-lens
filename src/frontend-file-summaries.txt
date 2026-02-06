@@ -1,0 +1,16 @@
+{
+  "frontend/src/assistant/deterministicResponder.ts": "Deterministic response generator using backend data and plain-English explanation templates, now incorporating actual seeded region names and providing a clear \"data loading\" response when datasets are empty.",
+  "frontend/src/components/analytics/QualityPercentages.tsx": "Cards displaying compliant vs non-compliant system percentages with progress bars, now correctly importing enum as value.",
+  "frontend/src/components/analytics/RegionalPerformanceChart.tsx": "SVG bar chart comparing regional water quality performance, now correctly importing enum as value.",
+  "frontend/src/components/map/LocationDetailSheet.tsx": "Side sheet displaying detailed information for selected region including quality score, compliance status, population, and violations, now with clear fallback messages when score or violations are missing.",
+  "frontend/src/components/map/PrototypeMapCanvas.tsx": "SVG/Canvas-based prototype map visualization plotting regions with color-coded markers based on quality scores and violations, now correctly importing enum as value.",
+  "frontend/src/components/violations/ViolationKpiCards.tsx": "KPI cards showing active violations, pending investigations, resolved cases, and average resolution time, now correctly importing enum as value.",
+  "frontend/src/components/violations/ViolationsTable.tsx": "Filterable table displaying all violations with type, region name (from lookup map), status, and dates, replacing placeholder \"Region {id}\" labels with actual seeded region names.",
+  "frontend/src/queries/violations.ts": "React Query hooks for fetching active, pending, resolved, and all violations from backend, now with refetch method in useAllViolations.",
+  "frontend/src/pages/MapPage.tsx": "Interactive water quality map page with filters, prototype canvas map, and location detail sheet, now with improved empty state handling using emptyComponent prop and proper data wiring for seeded backend data.",
+  "frontend/src/pages/AnalyticsDashboardPage.tsx": "Analytics dashboard with filters, quality percentages, compliance trends, regional performance charts, and CSV export, now with explicit empty-state handling using emptyComponent prop and converting timeRange string to number for ComplianceTrendChart.",
+  "frontend/src/pages/ViolationsDashboardPage.tsx": "Violations dashboard with KPI cards and filterable table, now fetching regions to provide region name lookup and improved empty state handling using emptyComponent prop.",
+  "frontend/src/pages/AssistantPage.tsx": "AI assistant page with suggested prompts and chat interface, now wrapped in QueryState for consistent loading/error/empty handling and passing data loading state to chat panel.",
+  "frontend/src/components/assistant/SuggestedPrompts.tsx": "Suggested prompt cards for the assistant, now dynamically including a seeded region name in one of the prompts when regions are available.",
+  "frontend/src/components/assistant/ChatPanel.tsx": "Chat interface with message display and input controls, now accepting isDataLoading prop to prevent interactions while backend data is loading and ensure deterministic answers reference seeded data."
+}

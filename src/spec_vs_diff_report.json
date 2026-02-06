@@ -1,0 +1,66 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T20:10:48.707Z",
+  "summary": "Backend now includes a seeded demo dataset via a new migration module and adds an `addWaterQualityScore` API with validation. Frontend pages/components were adjusted to better render non-empty backend data (map detail sheet, violations table/KPIs, analytics, assistant deterministic prompts/answers). However, the seeding approach introduces an extra Motoko module outside `backend/main.mo` (violating the stated single-actor/single-file constraint), and the seeding does not clearly use the new water-quality-score creation method as required.",
+  "missing_requirements": [
+    {
+      "id": "REQ-13",
+      "requirement": "Seed the backend with a complete, non-empty demo dataset available immediately after deployment (no manual writes), including multiple regions, at least one water quality score per region, and violations across all statuses and types.",
+      "reason": "The diff shows demo data created in `backend/migration.mo` and `backend/main.mo` sets its in-memory maps to empty (`Map.empty`) in code shown. The summary does not provide direct evidence that the seeded data is actually present immediately after deployment (as opposed to only after an upgrade/migration event).",
+      "evidence": [
+        "backend/main.mo (shows `let regions = Map.empty`, `let waterQualityScores = Map.empty`, `let violations = Map.empty` and no explicit seeding calls in the shown content)",
+        "backend/migration.mo (contains seeded maps, but does not prove they are applied on initial deploy)"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Ensure seeded data uses the backend method to create WaterQualityScore entries (for seeding and future use), and reject scores for non-existent regionId.",
+      "reason": "While `addWaterQualityScore` is implemented and validates both score range and region existence, the seeded dataset is constructed by directly building a `waterQualityScores` map in `backend/migration.mo`, with no evidence that seeding goes through `addWaterQualityScore`.",
+      "evidence": [
+        "backend/main.mo (adds `addWaterQualityScore(...)` with validation)",
+        "backend/migration.mo (constructs `waterQualityScores = Map.fromIter([...])` directly rather than calling an API/method)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Introduced a separate Motoko migration module (`backend/migration.mo`) and wired it into the actor using `(with migration = Migration.run)`.",
+      "reason": "BuildRequest constraints explicitly require keeping all Motoko logic in the single backend actor file `backend/main.mo` (single-actor architecture). Adding `backend/migration.mo` adds Motoko logic outside that file.",
+      "evidence": [
+        "backend/migration.mo (new file added)",
+        "backend/main.mo (imports `Migration \"migration\"` and uses `(with migration = Migration.run)`)"
+      ]
+    },
+    {
+      "description": "Added CSV export functionality on the Analytics dashboard.",
+      "reason": "REQ-15 asks to ensure dashboards render meaningful content from seeded backend data; it does not request implementing export/download functionality.",
+      "evidence": [
+        "frontend/src/pages/AnalyticsDashboardPage.tsx (includes `handleExportData` building CSV and downloading it)"
+      ]
+    },
+    {
+      "description": "Added/expanded voice-input controls and browser support alert messaging in the assistant chat panel.",
+      "reason": "REQ-15 focuses on deterministic assistant answers referencing seeded data; voice input behavior changes are not requested in this build request.",
+      "evidence": [
+        "frontend/src/components/assistant/ChatPanel.tsx (uses `startVoiceInput`, `stopVoiceInput`, `isVoiceSupported`, and alerts on unsupported browsers)"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/assistant/deterministicResponder.ts",
+    "frontend/src/components/assistant/ChatPanel.tsx",
+    "frontend/src/components/assistant/SuggestedPrompts.tsx",
+    "frontend/src/components/map/LocationDetailSheet.tsx",
+    "frontend/src/components/violations/ViolationsTable.tsx",
+    "frontend/src/pages/AnalyticsDashboardPage.tsx",
+    "frontend/src/pages/AssistantPage.tsx",
+    "frontend/src/pages/MapPage.tsx",
+    "frontend/src/pages/ViolationsDashboardPage.tsx",
+    "project_state.json"
+  ]
+}
